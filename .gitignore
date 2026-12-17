@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# weights / caches / outputs
+*.pth
+*.pt
+*.ckpt
+checkpoints/
+wandb/
+docs/
+*.log
+
+# scratch
+.DS_Store
+
+# keep the outputs/ dir but not large artifacts
+outputs/*
+!outputs/.gitkeep
+!outputs/*.json

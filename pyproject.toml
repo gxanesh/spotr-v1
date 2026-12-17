@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spotr-dinov2l"
+version = "0.1.0"
+description = "SPOT-R training-free re-ranking on the DINOv2-L full-FT Stage-1 baseline (paper release)"
+requires-python = ">=3.9"
+dependencies = []   # deps stay in requirements.txt so pip never touches torch
+
+[tool.setuptools.packages.find]
+include = ["avgl*"]

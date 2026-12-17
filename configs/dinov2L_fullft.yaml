@@ -1,0 +1,118 @@
+checkpoint:
+  every_n_epochs: 10
+  on_early_stop: true
+  on_r1_improvement_pp: 0.3
+datasets:
+  augment_level: light
+  cvusa:
+    enabled: false
+    path: /path/to/CVUSA
+  input_size:
+    query:
+    - 392
+    - 392
+    reference:
+    - 392
+    - 392
+  university1652:
+    enabled: true
+    images_per_building: -1
+    path: /path/to/University-1652
+  view_specific_aug: true
+  vigor:
+    enabled: false
+    path: /path/to/VIGOR
+evaluation:
+  distance_types:
+  - cosine
+  top_k:
+  - 1
+  - 5
+  - 10
+model:
+  backbone: vit_large_patch14_dinov2
+  descriptor_dim: 768
+  freeze_backbone_stages: 0
+  pretrained: true
+  stage1:
+    altitude_aware:
+      enabled: false
+    descriptor_dim: 768
+    domain_adversarial:
+      enabled: false
+      lambda_schedule_epochs: 20
+      lambda_target: 0.0
+      num_domains: 4
+    drop_path_rate: 0.15
+    geometric_layout:
+      enabled: false
+      num_heads: 8
+      num_iterations: 3
+      num_slots: 8
+    lbw_viewpoint_specific: true
+    pooling:
+      gem_p: 3.0
+      type: gem
+    rotation:
+      enabled: false
+    uncertainty:
+      enabled: false
+    use_learnable_block_weighting: true
+training:
+  batch_size: 48
+  early_stopping_patience: 15
+  epochs: 80
+  experiment_name: r1push_phase1_loss_v3
+  grad_clip: 1.0
+  loss:
+    enable_js: false
+    multipos_infonce:
+      bank_size_per_view: 32768
+      hn_margin: 0.3
+      hn_topk: 3
+      hn_weight: 0.5
+      label_smoothing: 0.2
+      symmetric: true
+      tau: 0.08
+    retrieval_type: multipos_infonce
+    subcenter_arcface:
+      K: 5
+      enabled: true
+      m: 0.35
+      s: 30.0
+    weights:
+      arcface: 0.5
+      domain: 0.0
+      js: 0.0
+      retrieval: 1.0
+      rotation: 0.0
+      uncertainty: 0.0
+  num_workers: 8
+  optimizer:
+    base_lr: 7.0e-05
+    betas:
+    - 0.9
+    - 0.999
+    llrd_decay: 0.85
+    n_blocks: 24
+    name: adamw
+    type: llrd
+    weight_decay: 0.15
+  pk_sampler:
+    P: 16
+    view_ratio:
+    - 3
+    - 1
+  rotation_aug: false
+  save_interval: 5
+  scheduler:
+    min_lr: 1.0e-06
+    name: warmup_cosine
+    warmup_epochs: 15
+  use_amp: true
+  use_sync_bn: false
+  use_wandb: false
+  val_interval: 1
+  wandb_entity: null
+  wandb_group: null
+  wandb_project: null

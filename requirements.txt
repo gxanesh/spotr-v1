@@ -1,0 +1,12 @@
+# SPOT-R + DINOv2-L full-FT evaluation
+torch>=2.1
+torchvision>=0.16
+timm>=1.0
+numpy
+pillow
+pyyaml
+tqdm
+
+# Optional
+matplotlib          # plotting / figures
+wandb               # optional experiment logging
